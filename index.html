@@ -4,11 +4,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
 
-  
-  <title>ぼうけんのはじまり</title>
+  <title>うちゅうれんじゃー</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -21,14 +22,31 @@
       <p class="eyebrow">MY COMIC BOOK</p>
 
       <h1 id="game-title">
-        ぼうけんのはじまり
+        うちゅうれんじゃー
       </h1>
 
       <p class="subtitle">
-        さあ、ものがたりを読んでみよう！
+        さねゆき先生待望のデビュー作
       </p>
 
-      <button id="start-button" class="primary-button">
+      <!-- 読み込み状況 -->
+      <div class="loading-area">
+
+        <p id="loading-message">
+          漫画を読み込んでいます...
+        </p>
+
+        <div class="loading-track">
+          <div id="loading-bar"></div>
+        </div>
+
+        <p id="loading-count">
+          0 / 50 ページ
+        </p>
+
+      </div>
+
+      <button id="start-button" class="primary-button" disabled>
         よむ
       </button>
 
@@ -59,19 +77,16 @@
       <!-- 漫画表示エリア -->
       <div class="comic-stage" id="comic-stage">
 
-        <!-- 前のページへ -->
         <button id="prev-button" class="page-arrow prev">
           ‹
         </button>
 
-        <!-- 漫画画像 -->
         <img
           id="comic-page"
           src="img/page-01.jpg"
           alt="漫画の1ページ目"
         >
 
-        <!-- 次のページへ -->
         <button id="next-button" class="page-arrow next">
           ›
         </button>
@@ -79,10 +94,17 @@
       </div>
 
 
-      <!-- 下部メニュー -->
+      <!-- ③ 解説メッセージ -->
+      <div class="message-box">
+
+        <p id="page-message"></p>
+
+      </div>
+
+
+      <!-- ④ 下部メニュー -->
       <div class="reader-footer">
 
-        <!-- ページ進行バー -->
         <div class="progress-track">
 
           <div id="progress-bar"></div>
