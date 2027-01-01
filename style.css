@@ -1,0 +1,298 @@
+/* ================================
+   ① 全体の基本設定
+================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: #171522;
+  color: #fff;
+
+  font-family:
+    system-ui,
+    -apple-system,
+    "Hiragino Kaku Gothic ProN",
+    sans-serif;
+
+  overscroll-behavior: none;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100svh;
+}
+
+
+/* ================================
+   ② 画面の切り替え
+================================ */
+
+.screen {
+  min-height: 100svh;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.hidden {
+  display: none !important;
+}
+
+
+/* ================================
+   ③ タイトル画面
+================================ */
+
+.title-screen {
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  padding: 32px 22px;
+
+  background:
+    radial-gradient(
+      circle at 50% 35%,
+      #51406f 0,
+      #27223b 42%,
+      #171522 78%
+    );
+}
+
+.eyebrow {
+  letter-spacing: .25em;
+  font-size: .75rem;
+  color: #d8c8ff;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 10vw, 4rem);
+  line-height: 1.2;
+
+  margin: 18px 0;
+}
+
+.subtitle {
+  color: #e5def2;
+  line-height: 1.8;
+}
+
+.primary-button {
+  border: 0;
+  border-radius: 999px;
+
+  padding: 15px 40px;
+  margin-top: 28px;
+
+  color: #21172e;
+  background: #ffe27a;
+
+  font-weight: 800;
+
+  box-shadow: 0 5px 0 #bd9137;
+}
+
+.primary-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #bd9137;
+}
+
+.hint {
+  color: #c4bad4;
+  font-size: .8rem;
+
+  margin-top: 28px;
+}
+
+
+/* ================================
+   ④ 漫画リーダー
+================================ */
+
+.reader-screen {
+  background: #111018;
+}
+
+
+/* 上部メニュー */
+
+.reader-header {
+  height: 50px;
+  flex: 0 0 50px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 14px;
+
+  background: #211e2c;
+}
+
+.small-button {
+  border: 1px solid #625b70;
+
+  color: white;
+  background: transparent;
+
+  border-radius: 8px;
+
+  padding: 7px 12px;
+}
+
+.page-counter {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ================================
+   ⑤ 漫画画像の表示エリア
+================================ */
+
+.comic-stage {
+  position: relative;
+
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 30px;
+
+  overflow: hidden;
+
+  touch-action: pan-y;
+}
+
+
+/* 漫画画像 */
+
+#comic-page {
+  display: block;
+
+  max-width: 100%;
+  max-height: 82svh;
+
+  width: auto;
+  height: auto;
+
+  object-fit: contain;
+
+  border-radius: 3px;
+
+  box-shadow: 0 8px 28px #0008;
+
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+
+/* ================================
+   ⑥ ページ送りボタン
+================================ */
+
+.page-arrow {
+  position: absolute;
+  z-index: 2;
+
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 36px;
+  height: 58px;
+
+  border: 0;
+  border-radius: 10px;
+
+  color: white;
+  background: #0008;
+
+  font-size: 2rem;
+}
+
+.page-arrow.prev {
+  left: 5px;
+}
+
+.page-arrow.next {
+  right: 5px;
+}
+
+
+/* ================================
+   ⑦ 下部メニュー
+================================ */
+
+.reader-footer {
+  flex: 0 0 auto;
+
+  min-height: 65px;
+
+  padding: 12px 18px;
+
+  text-align: center;
+
+  background: #211e2c;
+}
+
+
+/* ページ進行バー */
+
+.progress-track {
+  height: 5px;
+
+  border-radius: 10px;
+
+  background: #514b5d;
+
+  overflow: hidden;
+}
+
+#progress-bar {
+  width: 2%;
+  height: 100%;
+
+  background: #ffe27a;
+
+  transition: width .2s;
+}
+
+#page-help {
+  margin: 10px 0 0;
+
+  color: #c9c2d4;
+  font-size: .78rem;
+}
+
+
+/* ================================
+   ⑧ スマートフォン向け調整
+================================ */
+
+@media (max-width: 420px) {
+
+  .comic-stage {
+    padding: 6px 24px;
+  }
+
+  #comic-page {
+    max-height: 82svh;
+  }
+
+}
