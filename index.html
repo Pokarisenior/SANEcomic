@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ぼうけんのはじまり</title>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <!-- ① タイトル画面 -->
+    <section id="title-screen" class="screen title-screen">
+
+      <p class="eyebrow">MY COMIC BOOK</p>
+
+      <h1 id="game-title">
+        ぼうけんのはじまり
+      </h1>
+
+      <p class="subtitle">
+        さあ、ものがたりを読んでみよう！
+      </p>
+
+      <button id="start-button" class="primary-button">
+        よむ
+      </button>
+
+      <p class="hint">
+        全50ページ
+      </p>
+
+    </section>
+
+
+    <!-- ② 漫画を読む画面 -->
+    <section id="reader-screen" class="screen reader-screen hidden">
+
+      <!-- 上部メニュー -->
+      <header class="reader-header">
+
+        <button id="back-button" class="small-button">
+          タイトル
+        </button>
+
+        <div id="page-counter" class="page-counter">
+          1 / 50
+        </div>
+
+      </header>
+
+
+      <!-- 漫画表示エリア -->
+      <div class="comic-stage" id="comic-stage">
+
+        <!-- 前のページへ -->
+        <button id="prev-button" class="page-arrow prev">
+          ‹
+        </button>
+
+        <!-- 漫画画像 -->
+        <img
+          id="comic-page"
+          src="img/page-01.jpg"
+          alt="漫画の1ページ目"
+        >
+
+        <!-- 次のページへ -->
+        <button id="next-button" class="page-arrow next">
+          ›
+        </button>
+
+      </div>
+
+
+      <!-- 下部メニュー -->
+      <div class="reader-footer">
+
+        <!-- ページ進行バー -->
+        <div class="progress-track">
+
+          <div id="progress-bar"></div>
+
+        </div>
+
+        <p id="page-help">
+          左右にスワイプしてページをめくろう
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+
+</html>
