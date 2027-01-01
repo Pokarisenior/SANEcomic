@@ -90,6 +90,53 @@ h1 {
   line-height: 1.8;
 }
 
+
+/* ================================
+   ④ 読み込み状況
+================================ */
+
+.loading-area {
+  width: 85%;
+  max-width: 350px;
+
+  margin-top: 25px;
+}
+
+#loading-message {
+  font-size: .9rem;
+  color: #e5def2;
+}
+
+.loading-track {
+  width: 100%;
+  height: 8px;
+
+  background: #514b5d;
+
+  border-radius: 10px;
+
+  overflow: hidden;
+}
+
+#loading-bar {
+  width: 0%;
+  height: 100%;
+
+  background: #ffe27a;
+
+  transition: width .2s;
+}
+
+#loading-count {
+  font-size: .8rem;
+  color: #c9c2d4;
+}
+
+
+/* ================================
+   ⑤ スタートボタン
+================================ */
+
 .primary-button {
   border: 0;
   border-radius: 999px;
@@ -110,6 +157,13 @@ h1 {
   box-shadow: 0 2px 0 #bd9137;
 }
 
+/* 読み込み中はボタンを押せない */
+.primary-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
 .hint {
   color: #c4bad4;
   font-size: .8rem;
@@ -119,7 +173,7 @@ h1 {
 
 
 /* ================================
-   ④ 漫画リーダー
+   ⑥ 漫画リーダー
 ================================ */
 
 .reader-screen {
@@ -160,7 +214,7 @@ h1 {
 
 
 /* ================================
-   ⑤ 漫画画像の表示エリア
+   ⑦ 漫画画像の表示エリア
 ================================ */
 
 .comic-stage {
@@ -187,7 +241,7 @@ h1 {
   display: block;
 
   max-width: 100%;
-  max-height: 82svh;
+  max-height: 58svh;
 
   width: auto;
   height: auto;
@@ -204,7 +258,7 @@ h1 {
 
 
 /* ================================
-   ⑥ ページ送りボタン
+   ⑧ ページ送りボタン
 ================================ */
 
 .page-arrow {
@@ -236,7 +290,51 @@ h1 {
 
 
 /* ================================
-   ⑦ 下部メニュー
+   ⑨ 解説メッセージボックス
+================================ */
+
+.message-box {
+  width: 90%;
+  max-width: 500px;
+
+  min-height: 100px;
+
+  margin: 8px auto 12px;
+  padding: 14px 18px;
+
+  background-color: #fff8df;
+  color: #333;
+
+  border: 3px solid #c69b52;
+  border-radius: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 4px 8px #0005;
+}
+
+#page-message {
+  width: 100%;
+
+  margin: 0;
+
+  font-size: 15px;
+  line-height: 1.8;
+  font-weight: 600;
+
+  text-align: left;
+
+  overflow-wrap: anywhere;
+
+  /* JavaScriptの改行を画面にも反映する */
+  white-space: pre-line;
+}
+
+
+/* ================================
+   ⑩ 下部メニュー
 ================================ */
 
 .reader-footer {
@@ -282,7 +380,7 @@ h1 {
 
 
 /* ================================
-   ⑧ スマートフォン向け調整
+   ⑪ スマートフォン向け調整
 ================================ */
 
 @media (max-width: 420px) {
@@ -292,7 +390,16 @@ h1 {
   }
 
   #comic-page {
-    max-height: 82svh;
+    max-height: 55svh;
+  }
+
+  .message-box {
+    min-height: 90px;
+    margin-bottom: 8px;
+  }
+
+  #page-message {
+    font-size: 14px;
   }
 
 }
